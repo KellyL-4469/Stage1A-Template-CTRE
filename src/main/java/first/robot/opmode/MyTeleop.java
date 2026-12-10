@@ -12,6 +12,7 @@ import org.wpilib.opmode.Teleop;
 @Teleop
 public class MyTeleop extends PeriodicOpMode {
   private final Robot robot;
+  private final XboxController controller = new XboxController(0);
 
   /** The Robot instance is passed into the opmode via the constructor. */
   public MyTeleop(Robot robot) {
@@ -20,6 +21,7 @@ public class MyTeleop extends PeriodicOpMode {
 
   @Override
   public void periodic() {
+    robot.drivetrain.arcadeDrive(controller.getLeftY(), controller.getRightX());
     /* Called periodically (set time interval) while the robot is enabled. */
   }
 }
