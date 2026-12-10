@@ -26,6 +26,8 @@ private final TalonFX rightFollower = new TalonFX(3, new CANbus (CANport.CAN_S0)
 public final DifferentialDrive drivetrain=
 new DifferentialDrive(leftLeader::setThrottle, rightLeader::setThrottle);
 private final OnboardIMU imu = new OnboardIMU(MountOrientation.FLAT);
+private final DrivetrainSim drivetrainSim = new DrivetrainSim(leftLeader, rightLeader);
+  
   /**
    * This function is run when the robot is first started up and should be used for any
    * initialization code.
@@ -48,5 +50,8 @@ rightFollower.setControl(new Follower(rightLeader.getDeviceID(), MotorALignmentV
   }
 
   @Override
-  public void simulationPeriodic() {}
+  public void simulationPeriodic() {
+    drivetrainSim.periodic();
+  }
+    
 }
