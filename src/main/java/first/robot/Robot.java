@@ -3,6 +3,8 @@
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
+
+
 package first.robot;
 
 import org.wpilib.framework.OpModeRobot;
@@ -15,12 +17,35 @@ import org.wpilib.framework.OpModeRobot;
  * project.
  */
 public class Robot extends OpModeRobot {
+private final TalonFX leftLeader= new TalonFX(0, new CANbus (CANport.CAN_S0));
+private final TalonFX leftFollower = new TalonFX(1, new CANbus (CANport.CAN_S0));
 
+private final TalonFX rightLeader = new TalonFX(2, new CANbus (CANport.CAN_S0));
+private final TalonFX rightFollower = new TalonFX(3, new CANbus (CANport.CAN_S0));
+
+public final DifferentialDrive drivetrain=
+new DifferentialDrive(leftLeader::setThrottle, rightLeader::setThrottle);
+private final OnboardIMU imu = new OnboardIMU(MountOrientation.FLAT);
   /**
    * This function is run when the robot is first started up and should be used for any
    * initialization code.
    */
-  public Robot() {}
+  public Robot() {
+
+    TalonFXConfiguration leftConfig = new TalonFXConfiguration();
+leftConfig.MotorOutput.withInverted(InvertedValue.Clockwise_Positive);
+leftLeader.getConfigurator().apply(leftConfig);
+leftFollower.getConfigurator().apply(leftConfig);
+
+leftFollower.setControl(new Follower(leftLeader.getDeviceID(), MotorALignmentValue.Aligned));
+
+TalonFXConfiguration rightConfig = new TalonFXConfiguration();
+rightConfig.MotorOutput.withInverted(InvertedValue.CounterClockwise_Positive);
+rightLeader.getConfigurator().apply(rightConfig);
+rightFollower.getConfigurator().apply(rightConfig);
+
+rightFollower.setControl(new Follower(rightLeader.getDeviceID(), MotorALignmentValue.Aligned));
+  }
 
   @Override
   public void simulationPeriodic() {}
